@@ -1,0 +1,88 @@
+:root{--h:205;--c:.055;--bg:oklch(.24 var(--c) var(--h));--up:oklch(.31 calc(var(--c)*1.15) var(--h));--line:oklch(.42 var(--c) var(--h));
+  --ink:oklch(.97 .01 var(--h));--soft:oklch(.82 .03 var(--h));--hot:oklch(.84 .15 var(--h));color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;transition:background-color .5s;overflow-x:clip}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--hot)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 40px;padding:clamp(20px,3vw,40px) max(2.4vw,16px) clamp(16px,2vw,26px)}
+h1{font-size:clamp(40px,6vw,76px)}
+#lede{margin:0;text-wrap:balance;max-width:34em;color:var(--soft)}
+
+/* 光谱：每一条是一种颜色的真鱼 */
+#spectrum{display:flex;height:clamp(300px,54vh,560px)}
+#spectrum button{flex:1 1 0;border:0;padding:0;position:relative;overflow:hidden;cursor:pointer;background:var(--up);transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+#spectrum img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#spectrum span{position:absolute;inset:auto 0 0;padding:60px 12px 12px;text-align:left;font-weight:600;line-height:1.3;background:linear-gradient(transparent,#000b);color:#fff}
+#spectrum small{display:block;font-weight:400;font-size:13px;opacity:.9}
+#spectrum [aria-pressed=true]{flex-grow:2.6}
+#spectrum [aria-pressed=true]::after{content:"";position:absolute;inset:0;border:4px solid #fff;pointer-events:none}
+#spectrum button:focus-visible{outline-offset:-5px;outline-color:#fff}
+@media(hover:hover){#spectrum button:hover{flex-grow:2.6}}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px max(2.4vw,16px);background:var(--bg);transition:background-color .5s}
+.bar input[type=search],.bar select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--up);padding:0 12px}
+.bar input[type=search]{flex:1 1 260px}
+.bar select{flex:0 1 auto;max-width:230px}
+.bar label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;white-space:nowrap}
+.bar [type=checkbox]{width:18px;height:18px;accent-color:var(--hot);margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px max(2.4vw,16px) 8px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 15px;border:1px solid var(--line);border-radius:20px;background:none;cursor:pointer}
+.chips button:hover{background:var(--up)}
+.chips [aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#081012;font-weight:600}
+
+main{padding:0 max(2.4vw,16px) 40px;min-height:70vh}
+.count{margin:6px 0 12px;color:var(--soft)}
+.grid{--rh:270px;display:flex;flex-wrap:wrap;gap:6px}
+.grid::after{content:"";flex:1e4 0 200px}
+.cell{flex:var(--r) 1 calc(var(--r)*var(--rh));height:var(--rh);max-width:calc(var(--r)*var(--rh)*1.7);position:relative;overflow:hidden;border:0;padding:0;text-align:left;cursor:zoom-in;background:var(--up)}
+.cell img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.cell img.on{opacity:1}
+.cell:hover img{transform:scale(1.04)}
+.cell span{position:absolute;inset:auto 0 0;padding:34px 12px 9px;background:linear-gradient(transparent,#000c);color:#fff;font-weight:600;line-height:1.35}
+.cell i{display:block;font:italic 400 14px/1.35 "Iowan Old Style",Palatino,Georgia,serif;opacity:.92}
+.cell:focus-visible{outline-offset:-4px;outline-color:#fff}
+.cell svg{position:absolute;left:50%;top:40%;width:46%;max-width:130px;transform:translate(-50%,-50%);fill:var(--line)}
+#more{height:1px}
+footer{padding:28px max(2.4vw,16px) 48px;background:var(--up);color:var(--soft);transition:background-color .5s}
+footer p{margin:0 0 8px;max-width:62em}
+
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px)}
+.stage{position:relative;background:#000;height:100dvh;display:grid;place-items:center;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage p{position:relative;padding:0 70px;text-align:center}
+.round{width:48px;height:48px;border:0;border-radius:50%;background:#000a;color:#fff;font:400 38px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.round:hover{background:#000}
+.prev,.next{position:absolute;top:calc(50% - 24px);z-index:1}.prev{left:14px}.next{right:14px}
+aside{height:100dvh;overflow-y:auto;padding:26px 26px 32px;position:relative}
+.close{position:sticky;top:0;float:right;margin:-8px -8px 0 10px}
+h2{font-size:34px}
+.latin{font:italic 20px/1.4 "Iowan Old Style",Palatino,Georgia,serif;margin:8px 0 0}
+#d-en{margin:0;color:var(--soft)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:20px 0}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:18px 0}
+.thumbs button{aspect-ratio:1;border:0;padding:0;cursor:pointer;background:var(--up)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs [aria-pressed=true]{outline:3px solid var(--hot);outline-offset:-3px}
+.credit{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts>*{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+.acts button{background:var(--hot);border-color:var(--hot);color:#081012;font-weight:600}
+
+@media(max-width:760px){
+  #spectrum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:auto}
+  #spectrum button{height:25vh;min-height:150px}
+  #spectrum span{padding:40px 8px 8px;font-size:15px}
+  .bar{position:static}.bar select{flex:1 1 40%}
+  .grid{--rh:190px;gap:4px}
+  .cell span{font-size:14px;padding:26px 8px 6px}.cell i{font-size:13px}
+  dialog[open]{display:block;overflow-y:auto}
+  .stage{height:56dvh}aside{height:auto;overflow:visible;padding:20px 16px 40px}
+  .close{position:fixed;top:12px;right:12px;margin:0;float:none;z-index:2}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

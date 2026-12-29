@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万鱼图鉴</title>
+<meta name="description" content="按颜色、类群和名字浏览全世界的鱼。">
+<link rel="preconnect" href="https://inaturalist-open-data.s3.amazonaws.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="head">
+    <h1>万鱼图鉴</h1>
+    <p id="lede">正在载入鱼类名录…</p>
+  </div>
+  <nav id="spectrum" aria-label="按颜色浏览"></nav>
+</header>
+
+<div class="bar" id="bar">
+  <input id="q" type="search" placeholder="搜中文名、英文名或学名" aria-label="搜索鱼类" autocomplete="off">
+  <select id="order" aria-label="类群"><option value="">全部类群</option></select>
+  <select id="sort" aria-label="排序">
+    <option value="vivid">鲜艳优先</option>
+    <option value="common">常见优先</option>
+    <option value="name">按学名</option>
+    <option value="random">随机</option>
+  </select>
+  <label><input type="checkbox" id="hd">只看高清</label>
+  <label><input type="checkbox" id="fav">我的收藏</label>
+  <label><input type="checkbox" id="bare">包含无图物种</label>
+</div>
+<div class="chips" id="chips" aria-label="常看的鱼"></div>
+
+<main>
+  <p class="count" id="count" role="status"></p>
+  <div class="grid" id="grid"></div>
+  <div id="more"></div>
+</main>
+
+<footer>
+  <p id="stats"></p>
+  <p>名录与照片来自 <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>，部分照片来自<a href="https://commons.wikimedia.org" target="_blank" rel="noopener">维基共享资源</a>，部分中文名来自 Wikidata。照片版权归各位拍摄者，许可写在每张图的详情里；带 NC 的照片不能商用。</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="d-name">
+  <div class="stage" id="stage">
+    <img id="d-img" alt="">
+    <p id="d-none" hidden>这种鱼还没有可公开使用的照片</p>
+    <button class="round prev" id="prev" aria-label="上一种">‹</button>
+    <button class="round next" id="next" aria-label="下一种">›</button>
+  </div>
+  <aside>
+    <button class="round close" id="close" aria-label="关闭">×</button>
+    <h2 id="d-name"></h2>
+    <p class="latin" id="d-latin"></p>
+    <p id="d-en"></p>
+    <dl id="d-facts"></dl>
+    <p id="d-text"></p>
+    <div class="thumbs" id="d-thumbs"></div>
+    <p class="credit" id="d-credit"></p>
+    <div class="acts">
+      <button id="d-fav"></button>
+      <a id="d-orig" target="_blank" rel="noopener">打开原图</a>
+      <a id="d-link" target="_blank" rel="noopener">物种资料</a>
+    </div>
+  </aside>
+</dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
